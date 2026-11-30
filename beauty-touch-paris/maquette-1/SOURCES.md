@@ -72,3 +72,42 @@ Aucun avis client n’est recopié sur le site : seules les notes et le nombre d
 8. Avantages clients (fidélité, offres « Nos offres » de la story Instagram, cartes cadeaux) : non publiés faute d’information vérifiable.
 9. Mentions légales : capital social, numéro de TVA, nom du directeur de la publication, médiateur de la consommation, hébergeur.
 10. Mention « plus de 10 ans d’expérience » et marques OPI / DND toujours d’actualité.
+
+## Photos transmises par le salon (WhatsApp, 25 et 28 novembre 2026)
+
+Classement indiqué par la gérante dans la discussion WhatsApp. Consigne : ne garder que les yeux et les sourcils des clientes (photos recadrées en bandeau, redressées).
+
+| Fichier `img/` | Contenu (selon la gérante) | Original `IMG SITE/` |
+|---|---|---|
+| cils-rehaussement-01 … 03.webp, carte-regard.webp | Rehaussement des cils | 25/11 12.16.46, 12.14.40, 28/11 18.56.49 |
+| cils-avant-apres.webp | Rehaussement des cils, avant / après (visuel Instagram) | 25/11 15.36.24 |
+| sourcils-restructuration-01/02.webp | Restructuration des sourcils | 25/11 11.29.08, 15.33.51 |
+| brow-lift-01/03.webp | Brow lift | 25/11 15.32.33, 15.28.50 |
+| carte-maquillage.webp, maquillage-beauty.webp | Maquillage | 25/11 15.31.23 |
+| cabine.webp | Cabine (« Je préfère cette photo de cabine ») | 25/11 12.17.51 |
+| carte-visage-jadea.webp, cabine-jadea-01/02.webp | Cabine, « pour soin Jadéa » | 25/11 12.47.22, 12.47.23 |
+| carte-epilation.webp, cabine-massage.webp, carte-massage.webp | Cabine | 25/11 15.37.24, 28/11 19.08.52 |
+| produits-jadea-02.webp, produits-jadea-presentoir.webp | Produits Jadéa | 25/11 15.35.33, 28/11 19.19.00 |
+| accueil-onglerie.webp | Accueil et onglerie (sans légende) | 25/11 12.19.13 |
+
+Non utilisées : les doublons des mêmes séances ; la photo et les vidéos du soin du visage (25/11 12.22.59, vidéos 12.23) qui montrent le visage entier ; les photos sans légende de 15.27 et 15.30.
+
+Orientation du site (30 novembre 2026) : esthétique et spa en priorité, onglerie en dernier (ordre des catégories, de la carte, de la galerie et du formulaire). Le soin mis en avant devient les soins du visage Jadéa (à la place de la beauté des pieds Prestige).
+
+## Structure du site (refonte du 30 novembre 2026)
+
+| Page | Contenu |
+|---|---|
+| index.html | Accueil : hero avec la devanture de nuit en transparence, univers (visage, regard, spa, épilation, maquillage, onglerie), soin signature Jadéa, réalisations regard, institut, avis, rendez-vous |
+| soins.html | Carte complète et tarifs Planity, menu de catégories collant |
+| visage-jadea.html | Soins du visage Jadéa (flash 30 min, complets 1 h) |
+| regard.html | Rehaussement de cils, brow lift, restructuration des sourcils |
+| spa-massages.html | Massages et cabine |
+| institut.html | L’institut, valeurs, visite en photos |
+| galerie.html | Galerie filtrable, photos entières sans recadrage |
+| contact.html | Coordonnées, horaires, Planity, formulaire WhatsApp, plan, avis, FAQ |
+
+Fichiers communs : `assets/bt.css` (styles), `assets/bt.js` (progression, bandeau, catégories), `assets/base.css` et `assets/site.js` (socle Inkway).
+
+Images ajoutées : `hero-devanture.webp` et `hero-devanture-mobile.webp` (devanture retouchée, bords fondus en transparence), `card-*.webp` (cadrages portrait 3:4 centrés pour les univers), logos `logo-neon.webp`, `logo-prune.webp`, `favicon-b.png` (tirés du pack « Logos Beauty Touch »).
+Les textes descriptifs courts des massages et des soins Jadéa (une phrase par soin) sont des propositions de rédaction, à valider par le salon.
