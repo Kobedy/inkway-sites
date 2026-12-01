@@ -44,6 +44,12 @@ jobs:
         if: steps.token.outputs.ok == 'true'
         run: npm install --global vercel@65.15.0
 
+      - name: Compte et équipes visibles par le jeton
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          vercel whoami --token="$VERCEL_TOKEN" || true
+          vercel teams ls --token="$VERCEL_TOKEN" || true
+
       - name: Déployer en production
         if: steps.token.outputs.ok == 'true'
         run: vercel deploy --prod --yes --token="$VERCEL_TOKEN"
