@@ -339,6 +339,7 @@ a:hover>.frame img,.frame:hover img{transform:scale(1.04)}
   .xm-card{grid-template-columns:1fr;border-radius:28px 28px 0 0;max-height:92dvh;transform:translateY(100%)}
   .xm.open .xm-card{transform:none}
   .xm-img{min-height:0;height:190px}
+  .xm-img img{object-position:50% 58%}
   .xm-img::after{background:linear-gradient(0deg,#231a1f,transparent 60%)}
   .xm-c{padding:6px 24px calc(26px + env(safe-area-inset-bottom,0px))}
   .xm-c h2{margin-top:10px}
