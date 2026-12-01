@@ -137,3 +137,10 @@ Fournies par Inkway pour illustrer les soins (originaux dans `IMG SITE/Illustrat
 Les photos sans personne (devanture, bac de soin, présentoir Jadéa, cabines) restent en place. L’image de la popup ne change pas.
 
 Popup des fêtes : affichée à l’arrivée sur l’accueil (visiteur venant de l’extérieur) et à l’intention de sortie (souris vers le haut de la fenêtre sur ordinateur, remontée rapide sur mobile), plus à chaque chargement de page.
+
+## Blog et référencement (1er décembre 2026)
+
+- Page `blog.html` (lien en pied de page uniquement) et 5 articles : choisir son massage, préparer son massage, après le massage, pierres chaudes, bonnes pratiques en institut. Tarifs et durées repris de Planity ; conseils de santé limités à « signalez-le / demandez l’avis de votre médecin ».
+- Référencement : titres et descriptions avec Paris 12 / 75012 / gare de Lyon, balises canonical et Open Graph, `geo.region` FR-75, données structurées (BeautySalon avec zone Paris 12e / Paris (75) / Île-de-France, BlogPosting, Blog, FAQPage, BreadcrumbList), `sitemap.xml`.
+- **À faire à la mise en ligne définitive** : retirer `<meta name="robots" content="noindex">` (présent car c’est une maquette), remplacer l’adresse de base `BASE` du générateur par le vrai domaine, puis déclarer `sitemap.xml` dans Google Search Console.
+- Le générateur des pages est sauvegardé dans `Beauty Touch Paris/outils-site/` (hors dépôt).
