@@ -42,7 +42,7 @@ jobs:
 
       - name: Installer la CLI Vercel
         if: steps.token.outputs.ok == 'true'
-        run: npm install --global vercel@39.4.2
+        run: npm install --global vercel@65.15.0
 
       - name: Déployer en production
         if: steps.token.outputs.ok == 'true'
