@@ -120,3 +120,9 @@ Les textes descriptifs courts des massages et des soins Jadéa (une phrase par s
 - Popup des fêtes centrée sur massage, soins Jadéa, rehaussement de cils et onglerie (tarifs Planity du 12 novembre 2026).
 - Photos du bac de soin capillaire fournies par la cliente : `IMG SITE/Spa client 2026-12-01 bleu.jpg` et `… violet.jpg` → `spa-headspa-bleu.webp`, `spa-headspa-violet.webp`, `card-headspa-violet.webp`, `hero-headspa-violet.webp`.
 - En attente : photos d’onglerie supplémentaires (Instagram de la cliente) et message séparé sur les massages (images d’illustration, prestations à vérifier sur Planity).
+
+## Photos d’onglerie Instagram et pages spa / massages (1er décembre 2026)
+
+- 15 photos d’ongles reprises du compte Instagram @beautytouch.paris (publications 2023 – 2025), originaux dans `IMG SITE/Instagram ongles/` (`bt-ig-XX.jpg`, XX = rang dans la grille du profil) → `img/ongles-ig-XX.webp`, `card-onglerie.webp` (XX = 36) et `pieds-ig-45.webp` (beauté des pieds). La photo marquée « Gel X » n’est pas utilisée (prestation absente de Planity).
+- Spa et massages séparés : `massages.html` (4 massages Planity, cabine) et `spa.html` (bac de soin capillaire, sans tarif tant que les prestations spa ne sont pas sur Planity). `spa-massages.html` redirige vers `massages.html`.
+- Accueil : la carte « Maquillage » laisse sa place à « L’espace spa » ; le maquillage reste sur la carte des soins.
