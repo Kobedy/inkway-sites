@@ -118,9 +118,7 @@
     var now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
     var inSeason = (m === 10 && d >= 20) || m === 11 || (m === 0 && d <= 6);
     var force = /[?&]noel\b/.test(location.search);
-    var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-    var sess = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
-    if (!force && (!inSeason || sess("bt-xm-seen") || +(store("bt-xm-off") || 0) > Date.now())) return;
+    if (!force && !inSeason) return;
 
     /* Textes selon la période : avant Noël, puis fêtes du Nouvel An */
     var xmas = new Date(m === 0 ? y - 1 : y, 11, 25);
@@ -154,38 +152,31 @@
     };
     var open = function () {
       if (shown || document.body.classList.contains("nav-open")) return;
-      shown = true; sess("bt-xm-seen", "1");
+      shown = true;
       lastFocus = document.activeElement;
       box.hidden = false;
       document.documentElement.classList.add("xm-open");
       requestAnimationFrame(function () { box.classList.add("open"); card.focus({ preventScroll: true }); snow(); });
     };
-    var close = function (snooze) {
+    var close = function () {
       box.classList.remove("open");
       document.documentElement.classList.remove("xm-open");
-      if (snooze) store("bt-xm-off", String(Date.now() + 3 * 864e5));
       setTimeout(function () { box.hidden = true; cancelAnimationFrame(raf); }, 500);
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     };
     Array.prototype.slice.call(box.querySelectorAll("[data-xm-close]")).forEach(function (el) {
-      el.addEventListener("click", function () { close(!el.classList.contains("xm-go")); });
+      el.addEventListener("click", close);
     });
     box.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") close(true);
+      if (e.key === "Escape") close();
       if (e.key === "Tab") {
         var f = box.querySelectorAll("a[href],button"), first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    /* Déclencheurs : 12 s sur la page, 45 % de lecture, ou intention de sortie (ordinateur) */
-    if (force) setTimeout(open, 600);
-    setTimeout(open, 12000);
-    addEventListener("scroll", function () {
-      var h = document.documentElement.scrollHeight - innerHeight;
-      if (h > 0 && scrollY / h > .45) open();
-    }, { passive: true });
-    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY < 8) open(); });
+    /* Affichée à chaque chargement de page, juste après l’animation d’arrivée */
+    setTimeout(open, force ? 600 : 2500);
   })();
 
   /* Menu mobile : fermer en suivant un lien */
