@@ -150,8 +150,9 @@
       };
       tick();
     };
+    var closedAt = 0;
     var open = function () {
-      if (shown || document.body.classList.contains("nav-open")) return;
+      if (shown || document.body.classList.contains("nav-open") || Date.now() - closedAt < 8000) return;
       shown = true;
       lastFocus = document.activeElement;
       box.hidden = false;
@@ -159,6 +160,7 @@
       requestAnimationFrame(function () { box.classList.add("open"); card.focus({ preventScroll: true }); snow(); });
     };
     var close = function () {
+      shown = false; closedAt = Date.now();
       box.classList.remove("open");
       document.documentElement.classList.remove("xm-open");
       setTimeout(function () { box.hidden = true; cancelAnimationFrame(raf); }, 500);
@@ -175,8 +177,29 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    /* Affichée à chaque chargement de page, juste après l’animation d’arrivée */
-    setTimeout(open, force ? 600 : 2500);
+    /* 1. À l’arrivée sur le site par l’accueil (visiteur venant d’un autre site, d’un lien ou d’une saisie directe) */
+    var isHome = !!document.querySelector(".hero");
+    var fromOutside = true;
+    try { fromOutside = !document.referrer || new URL(document.referrer).host !== location.host; } catch (e) {}
+    if (force) setTimeout(open, 600);
+    else if (isHome && fromOutside) setTimeout(open, 2500);
+
+    /* 2. Au moment de quitter le site, une fois par page vue */
+    var exitDone = false;
+    var exitIntent = function () {
+      if (exitDone || force) return;
+      exitDone = true; open();
+    };
+    /* Ordinateur : la souris sort par le haut de la fenêtre (onglets, barre d’adresse, fermeture) */
+    document.documentElement.addEventListener("mouseleave", function (e) { if (e.clientY <= 0) exitIntent(); });
+    /* Mobile : remontée rapide vers la barre d’adresse après avoir parcouru la page */
+    var lastY = scrollY, lastT = Date.now(), maxY = 0;
+    addEventListener("scroll", function () {
+      var y = scrollY, t = Date.now();
+      maxY = Math.max(maxY, y);
+      if (innerWidth <= 900 && maxY > innerHeight && lastY - y > 140 && t - lastT < 260 && y < maxY * 0.6) exitIntent();
+      if (t - lastT > 120) { lastY = y; lastT = t; }
+    }, { passive: true });
   })();
 
   /* Menu mobile : fermer en suivant un lien */

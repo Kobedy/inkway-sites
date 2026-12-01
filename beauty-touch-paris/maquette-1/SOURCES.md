@@ -126,3 +126,14 @@ Les textes descriptifs courts des massages et des soins Jadéa (une phrase par s
 - 15 photos d’ongles reprises du compte Instagram @beautytouch.paris (publications 2023 – 2025), originaux dans `IMG SITE/Instagram ongles/` (`bt-ig-XX.jpg`, XX = rang dans la grille du profil) → `img/ongles-ig-XX.webp`, `card-onglerie.webp` (XX = 36) et `pieds-ig-45.webp` (beauté des pieds). La photo marquée « Gel X » n’est pas utilisée (prestation absente de Planity).
 - Spa et massages séparés : `massages.html` (4 massages Planity, cabine) et `spa.html` (bac de soin capillaire, sans tarif tant que les prestations spa ne sont pas sur Planity). `spa-massages.html` redirige vers `massages.html`.
 - Accueil : la carte « Maquillage » laisse sa place à « L’espace spa » ; le maquillage reste sur la carte des soins.
+
+## Images massage, soin du visage et spa (1er décembre 2026)
+
+Fournies par Inkway pour illustrer les soins (originaux dans `IMG SITE/Illustrations soins/`) :
+- Soin du visage au rouleau de jade → `soin-visage-jade.webp`, `card-visage-soin.webp`, `hero-visage.webp`
+- Massages aux pierres chaudes → `massage-pierres-01.webp`, `massage-pierres-02.webp`, `card-massage.webp`, `hero-massage.webp`
+- Soins sous l’arche (lumière violette / bleue) → `spa-soin-violet.webp`, `spa-soin-bleu.webp`, `card-spa-soin.webp`, `hero-spa-soin.webp`
+
+Les photos sans personne (devanture, bac de soin, présentoir Jadéa, cabines) restent en place. L’image de la popup ne change pas.
+
+Popup des fêtes : affichée à l’arrivée sur l’accueil (visiteur venant de l’extérieur) et à l’intention de sortie (souris vers le haut de la fenêtre sur ordinateur, remontée rapide sur mobile), plus à chaque chargement de page.
