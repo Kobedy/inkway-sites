@@ -111,3 +111,12 @@ Fichiers communs : `assets/bt.css` (styles), `assets/bt.js` (progression, bandea
 
 Images ajoutées : `hero-devanture.webp` et `hero-devanture-mobile.webp` (devanture retouchée, bords fondus en transparence), `card-*.webp` (cadrages portrait 3:4 centrés pour les univers), logos `logo-neon.webp`, `logo-prune.webp`, `favicon-b.png` (tirés du pack « Logos Beauty Touch »).
 Les textes descriptifs courts des massages et des soins Jadéa (une phrase par soin) sont des propositions de rédaction, à valider par le salon.
+
+## Retours de la cliente (1er décembre 2026)
+
+- Une seule cabine : « cabine » au singulier partout.
+- Expérience : plus de 15 ans (au lieu de « plus de 10 ans »).
+- Horaires confirmés : lundi – samedi 10 h – 19 h, fermé le dimanche. Google et Planity sont à mettre à jour de leur côté.
+- Popup des fêtes centrée sur massage, soins Jadéa, rehaussement de cils et onglerie (tarifs Planity du 12 novembre 2026).
+- Photos du bac de soin capillaire fournies par la cliente : `IMG SITE/Spa client 2026-12-01 bleu.jpg` et `… violet.jpg` → `spa-headspa-bleu.webp`, `spa-headspa-violet.webp`, `card-headspa-violet.webp`, `hero-headspa-violet.webp`.
+- En attente : photos d’onglerie supplémentaires (Instagram de la cliente) et message séparé sur les massages (images d’illustration, prestations à vérifier sur Planity).

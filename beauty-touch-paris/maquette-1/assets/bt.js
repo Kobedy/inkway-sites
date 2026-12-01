@@ -129,7 +129,7 @@
     } else {
       box.querySelector("[data-xm-kick]").textContent = "Nouvel An";
       box.querySelector("[data-xm-title]").innerHTML = "Commencez l’année <em>en beauté</em>";
-      box.querySelector("[data-xm-text]").textContent = "Un soin du visage Jadéa pour l’éclat, un massage pour récupérer des fêtes ou un rehaussement de cils pour un regard lumineux : offrez-vous un moment rien que pour vous.";
+      box.querySelector("[data-xm-text]").textContent = "Un massage pour récupérer des fêtes, un soin du visage Jadéa pour l’éclat, un rehaussement de cils ou une manucure : offrez-vous un moment rien que pour vous.";
     }
 
     var card = box.querySelector(".xm-card"), lastFocus, shown = false, raf;
