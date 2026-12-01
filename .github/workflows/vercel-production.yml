@@ -1,0 +1,49 @@
+# Publie automatiquement le site sur Vercel (projet keita-6587/inkway-sites) à chaque push sur main.
+# Prérequis : un secret de dépôt VERCEL_TOKEN (jeton créé dans Vercel, compte INKWAY → Settings → Tokens).
+name: Vercel production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_H4iAT64x3mSZ9QlfQlSIvjbQ
+      VERCEL_PROJECT_ID: prj_iIok3WzKd9aa0Q0pIXpCaEQdPd89
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Vérifier la présence du jeton
+        id: token
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::Secret VERCEL_TOKEN absent : déploiement Vercel ignoré."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          node-version: 20
+
+      - name: Installer la CLI Vercel
+        if: steps.token.outputs.ok == 'true'
+        run: npm install --global vercel@39.4.2
+
+      - name: Déployer en production
+        if: steps.token.outputs.ok == 'true'
+        run: vercel deploy --prod --yes --token="$VERCEL_TOKEN"
