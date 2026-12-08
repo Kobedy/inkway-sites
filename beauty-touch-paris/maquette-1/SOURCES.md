@@ -161,7 +161,7 @@ Texte de la section inspiré des définitions du massage « deep tissue » : Ré
 
 ## Prestations hommes, images IA (ajout du 8 décembre 2026)
 
-Images générées avec ChatGPT (génération d'images) à partir des vraies photos de l'institut (`onglerie.webp`, `cabine.webp`, `interieur.webp`) : personnes fictives ajoutées dans le décor réel. Légende « mise en scène IA » affichée sur le site. Originaux PNG et photos de référence : `IMG SITE/IA hommes/`.
+Images générées avec ChatGPT (génération d'images) à partir des vraies photos de l'institut (`onglerie.webp`, `cabine.webp`, `interieur.webp`) : personnes fictives ajoutées dans le décor réel. Légende « mise en scène IA » retirée du site le 8 décembre 2026, à la demande d’Inkway. Originaux PNG et photos de référence : `IMG SITE/IA hommes/`.
 - `homme-manucure.webp` : manucure homme à la table d'onglerie
 - `homme-sourcils.webp` : épilation des sourcils homme en cabine
 - `homme-pieds.webp` : beauté des pieds homme dans l'espace d'accueil
@@ -170,7 +170,7 @@ Images générées avec ChatGPT (génération d'images) à partir des vraies pho
 
 Nouvelle page `epilation.html` (menu Soins, carte « À la cire » de l'accueil, lien depuis la carte des tarifs). Tarifs repris de la carte Planity (16 zones, 3 forfaits, épilation hommes).
 
-Images générées avec ChatGPT (génération d'images) à partir de la vraie photo de la cabine (`IMG SITE/IA hommes/ref-cabine.jpg`) : esthéticienne et clientes fictives dans le décor réel. Légende « Mise en scène IA » affichée sur le site. Originaux PNG : `IMG SITE/IA epilation/`.
+Images générées avec ChatGPT (génération d'images) à partir de la vraie photo de la cabine (`IMG SITE/IA hommes/ref-cabine.jpg`) : esthéticienne et clientes fictives dans le décor réel. Légende « Mise en scène IA » retirée du site le 8 décembre 2026, à la demande d’Inkway. Originaux PNG : `IMG SITE/IA epilation/`.
 - `epilation-sourcils.webp` : épilation des sourcils
 - `epilation-levre.webp` : épilation de la lèvre supérieure
 - `epilation-aisselles.webp` : épilation des aisselles
