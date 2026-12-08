@@ -165,3 +165,16 @@ Images générées avec ChatGPT (génération d'images) à partir des vraies pho
 - `homme-manucure.webp` : manucure homme à la table d'onglerie
 - `homme-sourcils.webp` : épilation des sourcils homme en cabine
 - `homme-pieds.webp` : beauté des pieds homme dans l'espace d'accueil
+
+## Page épilation à la cire, images IA (ajout du 8 décembre 2026)
+
+Nouvelle page `epilation.html` (menu Soins, carte « À la cire » de l'accueil, lien depuis la carte des tarifs). Tarifs repris de la carte Planity (16 zones, 3 forfaits, épilation hommes).
+
+Images générées avec ChatGPT (génération d'images) à partir de la vraie photo de la cabine (`IMG SITE/IA hommes/ref-cabine.jpg`) : esthéticienne et clientes fictives dans le décor réel. Légende « Mise en scène IA » affichée sur le site. Originaux PNG : `IMG SITE/IA epilation/`.
+- `epilation-sourcils.webp` : épilation des sourcils
+- `epilation-levre.webp` : épilation de la lèvre supérieure
+- `epilation-aisselles.webp` : épilation des aisselles
+- `epilation-bras.webp` : épilation des bras
+- `epilation-jambes.webp` : épilation des jambes (aussi en bannière de la page)
+
+Zones intimes (maillot, sillon) volontairement non illustrées. Conseils avant / après : recommandations générales d'esthétique, à faire valider par l'esthéticienne.
