@@ -144,3 +144,17 @@ Popup des fêtes : affichée à l’arrivée sur l’accueil (visiteur venant de
 - Référencement : titres et descriptions avec Paris 12 / 75012 / gare de Lyon, balises canonical et Open Graph, `geo.region` FR-75, données structurées (BeautySalon avec zone Paris 12e / Paris (75) / Île-de-France, BlogPosting, Blog, FAQPage, BreadcrumbList), `sitemap.xml`.
 - **À faire à la mise en ligne définitive** : retirer `<meta name="robots" content="noindex">` (présent car c’est une maquette), remplacer l’adresse de base `BASE` du générateur par le vrai domaine, puis déclarer `sitemap.xml` dans Google Search Console.
 - Le générateur des pages est sauvegardé dans `Beauty Touch Paris/outils-site/` (hors dépôt).
+
+## Massage profond (ajout du 8 décembre 2026)
+
+Photos libres de droit, licence CC0 (domaine public), trouvées via Openverse sur rawpixel :
+- `massage-profond-epaules.webp` : https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4OTE1OTk3LWltYWdlLWt3dnV0M3lkLmpwZw.jpg
+- `massage-profond-omoplate.webp` : https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXMxNzE1NS1pbWFnZS1rd3lzZGl1NS5qcGc.jpg
+- `massage-profond-dos.webp` : https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgzNzI4OTktaW1hZ2Uta3d2eG9nZDkuanBn.jpg
+
+Texte de la section inspiré des définitions du massage « deep tissue » : Réseau des massothérapeutes du Québec (rmpq.ca), Bellaë institut, meilleursmassages.com.
+
+## Produits Jadéa visage (ajout du 8 décembre 2026)
+
+- `produits-jadea-purifier.webp` : photo du salon, `IMG SITE/WhatsApp Image 2026-11-25 at 15.35.33 (1).jpeg` (coffret vert, gamme Purifier).
+- Noms des produits par gamme (Hydrater, Purifier, Nourrir · Anti-âge) relevés chez des revendeurs Jadéa : institutbeautebienetre.fr, institutcorpsacoeur.fr, lecocondeclea.fr. À faire valider par le salon selon ce qu'il a en stock. Pas de prix affichés.
