@@ -158,3 +158,10 @@ Texte de la section inspiré des définitions du massage « deep tissue » : Ré
 
 - `produits-jadea-purifier.webp` : photo du salon, `IMG SITE/WhatsApp Image 2026-11-25 at 15.35.33 (1).jpeg` (coffret vert, gamme Purifier).
 - Noms des produits par gamme (Hydrater, Purifier, Nourrir · Anti-âge) relevés chez des revendeurs Jadéa : institutbeautebienetre.fr, institutcorpsacoeur.fr, lecocondeclea.fr. À faire valider par le salon selon ce qu'il a en stock. Pas de prix affichés.
+
+## Prestations hommes, images IA (ajout du 8 décembre 2026)
+
+Images générées avec ChatGPT (génération d'images) à partir des vraies photos de l'institut (`onglerie.webp`, `cabine.webp`, `interieur.webp`) : personnes fictives ajoutées dans le décor réel. Légende « mise en scène IA » affichée sur le site. Originaux PNG et photos de référence : `IMG SITE/IA hommes/`.
+- `homme-manucure.webp` : manucure homme à la table d'onglerie
+- `homme-sourcils.webp` : épilation des sourcils homme en cabine
+- `homme-pieds.webp` : beauté des pieds homme dans l'espace d'accueil
