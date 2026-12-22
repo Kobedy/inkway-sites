@@ -437,3 +437,8 @@ a:hover>.frame img,.frame:hover img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Fermetures et horaires exceptionnels (posé par bt.js) */
+.avis-horaires p{margin:0}
+.hdr.scrolled .avis-horaires{display:none}
+.avis-horaires{padding:8px 16px;background:var(--magenta);color:#fff;font-size:.88rem;line-height:1.4;text-align:center}

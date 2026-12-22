@@ -212,4 +212,132 @@
       var t = document.querySelector("[data-nav-toggle]"); if (t) { t.setAttribute("aria-expanded", "false"); t.focus(); }
     }
   });
+  /* Horaires et fermetures tenus à jour depuis le back office du salon.
+     Sans réponse (hors ligne, service arrêté), la page garde les horaires écrits dans le HTML. */
+  (function () {
+    var ADRESSE = "https://gybalwtfboktpqcuvnxr.supabase.co/functions/v1/infos-salon";
+    if (!window.fetch || !window.Intl) return;
+    var NOMS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+    var ORDRE = [1, 2, 3, 4, 5, 6, 0];
+    var DELAI_BANDEAU = 21;
+    var heure = function (h) { var p = h.split(":"); return +p[0] + " h" + (p[1] === "00" ? "" : " " + p[1]); };
+    var plage = function (j) { return j ? heure(j.ouverture) + " – " + heure(j.fermeture) : "Fermé"; };
+    var deA = function (j) { return "de " + heure(j.ouverture) + " à " + heure(j.fermeture); };
+    var minutes = function (h) { var p = h.split(":"); return +p[0] * 60 + +p[1]; };
+    var midi = function (jour) { return new Date(jour + "T12:00:00Z"); };
+    var plus = function (jour, n) { var d = midi(jour); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    var enLettres = function (jour, options) { options.timeZone = "UTC"; return midi(jour).toLocaleDateString("fr-FR", options).replace(/(^|\s)1 /, "$11er "); };
+    /* Jour et heure à Paris, où que soit le visiteur */
+    var aParis = function () {
+      var p = {};
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return { jour: p.year + "-" + p.month + "-" + p.day, min: +p.hour * 60 + +p.minute };
+    };
+    /* « lundi au vendredi » si les jours se suivent avec les mêmes horaires */
+    var groupes = function (semaine) {
+      var g = [];
+      ORDRE.forEach(function (j) {
+        var h = semaine[j], d = g[g.length - 1];
+        if (d && plage(d.h) === plage(h)) d.fin = j; else g.push({ debut: j, fin: j, h: h });
+      });
+      return g;
+    };
+
+    var appliquer = function (infos) {
+      var semaine = infos.horaires, speciaux = infos.horairesExceptionnels || {}, fermes = infos.fermetures || [];
+      if (!semaine || !ORDRE.some(function (j) { return semaine[j]; })) return;
+      var t = aParis();
+      var duJour = function (jour) {
+        if (fermes.indexOf(jour) >= 0) return null;
+        return speciaux[jour] || semaine[midi(jour).getUTCDay()];
+      };
+      var g = groupes(semaine), ouverts = g.filter(function (x) { return x.h; });
+      var court = g.length === 1 ? "Tous les jours · " + plage(g[0].h)
+        : ouverts.map(function (x) {
+          var a = NOMS[x.debut].slice(0, 3) + ".", b = NOMS[x.fin].slice(0, 3) + ".";
+          return (x.debut === x.fin ? a : a + "–" + b) + " " + plage(x.h);
+        }).join(" · ");
+      var phrase = g.length === 1 ? "tous les jours " + deA(g[0].h)
+        : ouverts.map(function (x) {
+          return (x.debut === x.fin ? "le " + NOMS[x.debut] : "du " + NOMS[x.debut] + " au " + NOMS[x.fin]) + " " + deA(x.h);
+        }).join(", ");
+
+      $$("[data-day]").forEach(function (el) {
+        el.lastElementChild.textContent = plage(semaine[+el.dataset.day]);
+        el.classList.toggle("today", +el.dataset.day === midi(t.jour).getUTCDay());
+      });
+      $$("footer li").forEach(function (li) {
+        if (!li.children.length && /^Tous les jours · /.test(li.textContent)) li.textContent = court;
+      });
+      var corriger = function (texte) {
+        texte = texte.replace("tous les jours, du lundi au dimanche, de 10 h à 19 h", phrase).replace("tous les jours de 10 h à 19 h", phrase);
+        return ORDRE.every(function (j) { return semaine[j]; }) ? texte : texte.replace(" Femmes et hommes, 7 j/7.", " Femmes et hommes.");
+      };
+      $$("p").forEach(function (p) { if (!p.children.length) p.textContent = corriger(p.textContent); });
+      $$('meta[name="description"], meta[property="og:description"]').forEach(function (m) { m.content = corriger(m.content); });
+
+      /* Ouvert / fermé en ce moment */
+      var auj = duJour(t.jour), etat;
+      if (auj && t.min >= minutes(auj.ouverture) && t.min < minutes(auj.fermeture)) etat = '<i class="dot on"></i>Ouvert maintenant · jusqu’à ' + heure(auj.fermeture);
+      else {
+        var n = auj && t.min < minutes(auj.ouverture) ? 0 : 1;
+        while (n < 120 && !duJour(plus(t.jour, n))) n++;
+        var prochain = plus(t.jour, n), h = duJour(prochain);
+        etat = '<i class="dot"></i>Fermé' + (h ? " · ouvre " + (n === 0 ? "aujourd’hui" : n === 1 ? "demain" : n < 7 ? NOMS[midi(prochain).getUTCDay()] : "le " + enLettres(prochain, { day: "numeric", month: "long" })) + " à " + heure(h.ouverture) : "");
+      }
+      $$("[data-open-status]").forEach(function (el) { el.innerHTML = etat; });
+
+      /* Bandeau : fermetures et horaires particuliers des trois prochaines semaines */
+      var fin = plus(t.jour, DELAI_BANDEAU), annonces = [], suites = [];
+      fermes.forEach(function (j) {
+        if (j < t.jour) return;
+        var s = suites[suites.length - 1];
+        if (s && plus(s.au, 1) === j) s.au = j; else suites.push({ du: j, au: j });
+      });
+      suites.forEach(function (s) {
+        if (s.du > fin) return;
+        var memeMois = s.du.slice(0, 7) === s.au.slice(0, 7), dateCourte = { day: "numeric", month: "long" };
+        annonces.push({ jour: s.du, texte: s.du === s.au ? "fermé le " + enLettres(s.du, { weekday: "long", day: "numeric", month: "long" })
+          : "fermé du " + (memeMois ? enLettres(s.du, dateCourte).split(" ")[0] : enLettres(s.du, dateCourte)) + " au " + enLettres(s.au, dateCourte) });
+      });
+      Object.keys(speciaux).forEach(function (j) {
+        if (j >= t.jour && j <= fin) annonces.push({ jour: j, texte: "ouvert " + deA(speciaux[j]) + " le " + enLettres(j, { weekday: "long", day: "numeric", month: "long" }) });
+      });
+      annonces.sort(function (a, b) { return a.jour < b.jour ? -1 : 1; });
+      var lignes = [];
+      if (infos.message) lignes.push(infos.message);
+      if (annonces.length) lignes.push("Horaires exceptionnels : " + annonces.slice(0, 3).map(function (a) { return a.texte; }).join(" ; "));
+      var hdr = document.querySelector("[data-header]");
+      if (lignes.length && hdr) {
+        var bandeau = document.createElement("div");
+        bandeau.className = "avis-horaires";
+        lignes.forEach(function (l) { var p = document.createElement("p"); p.textContent = l; bandeau.appendChild(p); });
+        hdr.insertBefore(bandeau, hdr.firstChild);
+        /* L’en-tête flotte au-dessus de la page : on descend celle-ci de la hauteur du bandeau */
+        var hauteur = 0;
+        var caler = function () { hauteur = bandeau.offsetHeight || hauteur; document.body.style.paddingTop = hauteur + "px"; };
+        caler(); addEventListener("resize", caler);
+      }
+
+      /* Données lues par les moteurs de recherche */
+      var EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      $$('script[type="application/ld+json"]').forEach(function (el) {
+        var d; try { d = JSON.parse(el.textContent); } catch (e) { return; }
+        if (d["@type"] === "FAQPage") { el.textContent = corriger(el.textContent); return; }
+        if (!d.openingHoursSpecification) return;
+        d.openingHoursSpecification = ORDRE.filter(function (j) { return semaine[j]; }).map(function (j) {
+          return { "@type": "OpeningHoursSpecification", dayOfWeek: EN[j], opens: semaine[j].ouverture, closes: semaine[j].fermeture };
+        });
+        d.specialOpeningHoursSpecification = fermes.map(function (j) {
+          return { "@type": "OpeningHoursSpecification", validFrom: j, validThrough: j, opens: "00:00", closes: "00:00" };
+        }).concat(Object.keys(speciaux).map(function (j) {
+          return { "@type": "OpeningHoursSpecification", validFrom: j, validThrough: j, opens: speciaux[j].ouverture, closes: speciaux[j].fermeture };
+        }));
+        el.textContent = JSON.stringify(d);
+      });
+    };
+
+    fetch(ADRESSE).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(appliquer).catch(function () {});
+  })();
 })();
